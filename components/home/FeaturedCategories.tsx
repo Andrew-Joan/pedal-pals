@@ -1,18 +1,10 @@
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/shared/Container";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { Doodle } from "@/components/shared/Doodle";
 import { InkSplatter } from "@/components/shared/InkSplatter";
-import { shopCategoryHref } from "@/lib/routes";
-
-const categories = [
-  { name: "Bikes", image: "/images/categories/bikes.jpg" },
-  { name: "Groupsets", image: "/images/categories/groupsets.jpg" },
-  { name: "Wheels", image: "/images/categories/wheels.jpg" },
-  { name: "Accessories", image: "/images/categories/accessories.jpg" },
-];
+import { CategoryCard } from "@/components/home/CategoryCard";
+import { CategoryCarousel } from "@/components/home/CategoryCarousel";
+import { categories } from "@/lib/categories";
 
 export function FeaturedCategories() {
   return (
@@ -74,31 +66,15 @@ export function FeaturedCategories() {
           />
         </div>
 
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+        <CategoryCarousel labels={categories.map((category) => category.name)}>
           {categories.map((category) => (
-            <Link
-              key={category.name}
-              href={shopCategoryHref(category.name)}
-              className="group flex flex-col overflow-hidden rounded-3xl border border-ink/5 bg-paper shadow-md transition-all duration-200 hover:-translate-y-1 hover:shadow-xl"
-            >
-              <div className="relative aspect-5/4 w-full overflow-hidden bg-ink-soft">
-                <Image
-                  src={category.image}
-                  alt={`${category.name} category`}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-              <div className="mt-auto flex items-center justify-between p-6 sm:p-8">
-                <span className="font-heading text-2xl font-bold uppercase tracking-wide text-ink transition-colors group-hover:text-brand-amber sm:text-3xl">
-                  {category.name}
-                </span>
-                <ArrowRight className="h-6 w-6 text-brand-amber transition-transform group-hover:translate-x-1" />
-              </div>
-            </Link>
+            <CategoryCard
+              key={category.slug}
+              category={category}
+              className="w-full"
+            />
           ))}
-        </div>
+        </CategoryCarousel>
       </Container>
     </section>
   );

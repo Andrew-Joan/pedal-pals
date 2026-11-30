@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Container } from "./Container";
 import { Button } from "./Button";
 import { routes, shopCategoryHref } from "@/lib/routes";
+import { categories } from "@/lib/categories";
 import { TornDivider } from "./TornDivider";
 
 interface FooterProps {
@@ -84,38 +85,16 @@ export function Footer({ variant = "slim" }: FooterProps) {
               Shop
             </h4>
             <ul className="space-y-2.5 text-sm text-cream/80">
-              <li>
-                <Link
-                  href={shopCategoryHref("bikes")}
-                  className="hover:text-brand-amber transition-colors"
-                >
-                  Bikes
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={shopCategoryHref("components")}
-                  className="hover:text-brand-amber transition-colors"
-                >
-                  Components
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={shopCategoryHref("accessories")}
-                  className="hover:text-brand-amber transition-colors"
-                >
-                  Accessories
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={shopCategoryHref("apparel")}
-                  className="hover:text-brand-amber transition-colors"
-                >
-                  Apparel
-                </Link>
-              </li>
+              {categories.map((category) => (
+                <li key={category.slug}>
+                  <Link
+                    href={shopCategoryHref(category.slug)}
+                    className="hover:text-brand-amber transition-colors"
+                  >
+                    {category.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 

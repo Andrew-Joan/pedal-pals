@@ -8,7 +8,7 @@ import { shopCategoryHref } from "@/lib/routes";
 
 export function UpgradePromo() {
   return (
-    <section className=" relative flex min-h-150 items-center overflow-hidden bg-ink text-cream md:min-h-190">
+    <section className="grain-ink relative flex min-h-150 items-center overflow-hidden bg-ink text-cream md:min-h-190">
       <Image
         src="/images/upgrade.jpg"
         alt="Close-up of a bicycle chain and cassette"
@@ -16,7 +16,7 @@ export function UpgradePromo() {
         sizes="100vw"
         className="object-cover object-right"
       />
-      <div className="absolute inset-0 z-10 bg-linear-to-r from-ink/80 via-ink/60 to-transparent" />
+      <div className="absolute inset-0 z-10 bg-linear-to-r from-ink via-ink/80 to-transparent" />
 
       <TornDivider
         overlay
@@ -28,9 +28,19 @@ export function UpgradePromo() {
       />
 
       <InkSplatter
-        tone="amber"
+        tone="cream"
         variant={11}
-        className="left-[34%] top-20 z-10 w-56 opacity-90"
+        className="left-[34%] top-20 z-10 w-56 opacity-20"
+      />
+      <InkSplatter
+        tone="amber"
+        variant={16}
+        className="bottom-24 right-[6%] z-10 hidden w-56 opacity-25 lg:block"
+      />
+
+      <Doodle
+        name="bolt-1"
+        className="absolute right-[12%] top-[26%] z-20 hidden w-12 rotate-6 text-brand-amber lg:block"
       />
       <Doodle
         name="sparkle-2"
@@ -57,7 +67,7 @@ export function UpgradePromo() {
           </p>
           <div className="relative mt-8 inline-block">
             <ButtonLink
-              href={shopCategoryHref("groupsets")}
+              href={shopCategoryHref("bicycle-parts")}
               variant="cream"
               size="lg"
             >

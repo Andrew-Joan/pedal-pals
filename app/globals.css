@@ -10,6 +10,11 @@
   --color-paper: #f7f1e8;
   --color-brand-amber: #d9822b;
   --color-heart: #c0452f;
+  /*
+    Wide desktop. Below 1440 the home category cards get too narrow to read five
+    across, so the grid only starts here. Sits between xl (1280) and 2xl (1536).
+  */
+  --breakpoint-wide: 90rem;
 }
 
 /*

@@ -2,7 +2,6 @@
 export const routes = {
   home: "/",
   shop: "/shop",
-  brands: "/brands",
   services: "/services",
   about: "/about",
   contact: "/contact",

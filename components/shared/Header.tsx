@@ -10,7 +10,6 @@ import { routes } from "@/lib/routes";
 
 const navItems = [
   { label: "Shop", href: routes.shop },
-  { label: "Brands", href: routes.brands },
   { label: "Services", href: routes.services },
   { label: "About", href: routes.about },
   { label: "Contact", href: routes.contact },
