@@ -1,17 +1,12 @@
 "use client";
 
+import { signIn } from "next-auth/react";
 import { Button } from "@/components/shared/Button";
 
 interface GoogleButtonProps {
-  /** Button text, e.g. "Continue with Google" or "Sign up with Google". */
   label?: string;
 }
 
-/**
- * Google SSO button.
- * UI only for now. When Auth.js is configured, add an onClick that calls
- * signIn("google") from "next-auth/react".
- */
 export function GoogleButton({
   label = "Continue with Google",
 }: GoogleButtonProps) {
@@ -21,8 +16,7 @@ export function GoogleButton({
       variant="outline"
       size="lg"
       aria-label={label}
-      // Solid paper with an ink border: as strong as the black submit button above it,
-      // and it no longer lets the paper texture show through. Inverts on hover.
+      onClick={() => signIn("google", { redirectTo: "/" })}
       className="w-full gap-3 rounded-md border-2 border-ink bg-paper text-ink shadow-sm hover:bg-ink hover:text-cream"
     >
       <GoogleIcon />
@@ -32,8 +26,6 @@ export function GoogleButton({
 }
 
 function GoogleIcon() {
-  // Google's logo colors are set by Google's brand guidelines, so they are
-  // the one place where hex values are used instead of theme tokens.
   return (
     <svg viewBox="0 0 48 48" aria-hidden="true" className="h-5 w-5">
       <path
