@@ -11,6 +11,11 @@ datasource db {
 // USER
 // =====================================
 
+enum UserRole {
+  CUSTOMER
+  ADMIN
+}
+
 model User {
   id            String    @id @default(cuid())
   name          String?
@@ -19,7 +24,7 @@ model User {
   image         String?
 
   passwordHash  String?   @map("password_hash")
-  role          String    @default("CUSTOMER")
+  role          UserRole  @default(CUSTOMER)
 
   createdAt     DateTime  @default(now()) @map("created_at")
   updatedAt     DateTime  @updatedAt @map("updated_at")
