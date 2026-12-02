@@ -1,7 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { User } from "lucide-react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { User, AlertCircle } from "lucide-react";
+import { signIn } from "next-auth/react";
+
 import { AuthCard } from "@/components/auth/AuthCard";
 import { GoogleButton } from "@/components/auth/GoogleButton";
 import { PasswordField } from "@/components/auth/PasswordField";
@@ -10,6 +14,52 @@ import { Button } from "@/components/shared/Button";
 import { routes } from "@/lib/routes";
 
 export function LoginCard() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const oauthError = searchParams.get("error");
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const accountNotLinked = oauthError === "OAuthAccountNotLinked";
+
+  async function handleLogin(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    setError("");
+    setLoading(true);
+
+    try {
+      const result = await signIn("credentials", {
+        email,
+        password,
+        redirect: false,
+      });
+
+      if (result?.error) {
+        if (result.code === "email-not-verified") {
+          setError(
+            "Please verify your email address before logging in. Check your inbox for the verification link.",
+          );
+        } else {
+          setError("Invalid email or password. Please try again.");
+        }
+
+        return;
+      }
+
+      router.push("/");
+      router.refresh();
+    } catch {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return (
     <AuthCard
       title="Login"
@@ -29,20 +79,53 @@ export function LoginCard() {
         </p>
       }
     >
-      {/* Not connected yet. Submitting is wired up when Auth.js is added. */}
-      <form className="space-y-4" onSubmit={(event) => event.preventDefault()}>
+      {accountNotLinked && (
+        <div
+          role="alert"
+          className="mb-4 flex items-start gap-3 rounded-md border border-amber-400/50 bg-amber-50 p-3 text-sm text-amber-900"
+        >
+          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
+
+          <div>
+            <p className="font-semibold">This email is already registered</p>
+            <p className="mt-1">
+              An account with this email already exists. Please log in using
+              your email and password instead.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {error && (
+        <div
+          role="alert"
+          className="mb-4 flex items-start gap-3 rounded-md border border-red-400/50 bg-red-50 p-3 text-sm text-red-800"
+        >
+          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
+          <p>{error}</p>
+        </div>
+      )}
+
+      <form className="space-y-4" onSubmit={handleLogin}>
         <FormField
           id="login-email"
           label="Email Address"
           type="email"
           autoComplete="email"
           placeholder="you@email.com"
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+          required
         />
+
         <PasswordField
           id="login-password"
           label="Password"
           autoComplete="current-password"
           placeholder="Your password"
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
+          required
         />
 
         <div className="flex items-center justify-between gap-4">
@@ -50,6 +133,7 @@ export function LoginCard() {
             <input type="checkbox" className="h-4 w-4 accent-brand-amber" />
             Remember me
           </label>
+
           <button
             type="button"
             className="cursor-pointer font-sans text-sm font-semibold text-brand-amber underline underline-offset-4 hover:text-ink"
@@ -63,8 +147,9 @@ export function LoginCard() {
           variant="ink"
           size="lg"
           className="w-full rounded-md"
+          disabled={loading}
         >
-          Login
+          {loading ? "Logging in..." : "Login"}
         </Button>
       </form>
 
